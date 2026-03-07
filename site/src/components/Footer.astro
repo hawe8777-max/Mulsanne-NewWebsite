@@ -1,0 +1,87 @@
+---
+const year = new Date().getFullYear();
+---
+
+<footer class="footer">
+  <div class="container footer-inner">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <span class="footer-logo">Klarblick</span>
+        <p class="footer-tagline">Automatisiertes KPI-Reporting<br />für Entscheider.</p>
+      </div>
+      <div class="footer-links">
+        <a href="#features">Leistungen</a>
+        <a href="#about">Über mich</a>
+        <a href="#contact">Kontakt</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>&copy; {year} Hansjörg Wechselberger. Alle Rechte vorbehalten.</p>
+    </div>
+  </div>
+</footer>
+
+<style>
+  .footer {
+    background-color: var(--color-primary);
+    color: var(--color-text-inverse);
+    padding: var(--space-2xl) 0 var(--space-lg);
+  }
+
+  .footer-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    padding-bottom: var(--space-xl);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  }
+
+  .footer-logo {
+    font-size: var(--text-lg);
+    font-weight: 600;
+    letter-spacing: -0.02em;
+  }
+
+  .footer-tagline {
+    margin-top: var(--space-xs);
+    font-size: var(--text-sm);
+    color: rgba(245, 245, 243, 0.6);
+    line-height: var(--leading-snug);
+  }
+
+  .footer-links {
+    display: flex;
+    gap: var(--space-lg);
+  }
+
+  .footer-links a {
+    font-size: var(--text-sm);
+    color: rgba(245, 245, 243, 0.6);
+    transition: color 0.2s;
+  }
+
+  .footer-links a:hover {
+    color: var(--color-text-inverse);
+  }
+
+  .footer-bottom {
+    padding-top: var(--space-lg);
+  }
+
+  .footer-bottom p {
+    font-size: var(--text-xs);
+    color: rgba(245, 245, 243, 0.4);
+  }
+
+  @media (max-width: 768px) {
+    .footer-top {
+      flex-direction: column;
+      gap: var(--space-lg);
+    }
+
+    .footer-links {
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+  }
+</style>
