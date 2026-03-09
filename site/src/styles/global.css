@@ -109,11 +109,13 @@ h1, h2, h3, h4, h5, h6 {
 .btn-accent {
   background-color: var(--color-accent);
   color: #FFFFFF;
+  box-shadow: 0 2px 8px rgba(0, 151, 178, 0.15);
 }
 
 .btn-accent:hover {
   background-color: var(--color-accent-hover);
-  transform: translateY(-1px);
+  transform: translateY(-2px);
+  box-shadow: 0 8px 24px rgba(0, 151, 178, 0.25);
 }
 
 .btn-outline {
@@ -124,6 +126,8 @@ h1, h2, h3, h4, h5, h6 {
 
 .btn-outline:hover {
   border-color: var(--color-text);
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(30, 42, 58, 0.08);
 }
 
 @media (max-width: 768px) {

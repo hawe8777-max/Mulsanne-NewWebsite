@@ -2,7 +2,7 @@
 
 ## Überblick
 
-SaaS-Anwendung für automatisiertes KPI-Reporting auf C-Level. Die App sammelt sämtliche relevanten KPIs eines Unternehmens, stellt Vergleiche an (Vormonate, Vorjahre, Quartalszahlen) und gibt diese in einer unternehmensspezifischen, visuell ansprechenden Darstellung aus — inklusive automatischem Mailversand an C-Level-Verantwortliche.
+**Klarblick** — SaaS-Anwendung für automatisiertes KPI-Reporting auf C-Level. Die App sammelt sämtliche relevanten KPIs eines Unternehmens, stellt Vergleiche an (Vormonate, Vorjahre, Quartalszahlen) und gibt diese in einer unternehmensspezifischen, visuell ansprechenden Darstellung aus — inklusive automatischem Mailversand an C-Level-Verantwortliche.
 
 ## Produkt / Kernnutzen
 
@@ -18,6 +18,8 @@ Kleine und mittlere Unternehmen (KMU) in Österreich, die sich KPI-Zahlen bisher
 
 ## Wichtiger Kontext
 
-- Markt: Österreich (initial)
+- Produktname: **Klarblick**
+- Markt: Österreich (initial), DACH-Region (Expansion)
 - Phase: Produktentwicklung / Pre-Launch
 - Gründer ist gleichzeitig Marketing-/Kommunikationsexperte — bringt Go-to-Market-Kompetenz mit
+- Kontakt: wechselberger.kpi@gmail.com

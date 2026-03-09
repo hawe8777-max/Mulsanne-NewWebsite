@@ -6,30 +6,35 @@
 
 ## Strategische Prioritäten
 
-1. Website als zentrale Anlaufstelle aufbauen — Produkt bekannt machen, Ansprechperson sichtbar machen
+1. Website finalisieren und live bringen — Inhalte, eigenes Video, Fotos
 2. Go-to-Market im österreichischen KMU-Markt vorbereiten
-3. SaaS-Produkt weiterentwickeln und marktreif machen
+3. SaaS-Produkt (Klarblick) weiterentwickeln und marktreif machen
+4. Erste Leads über die Website generieren
 
 ## Wie Erfolg aussieht
 
 - Website live und professionell, die das Produkt klar kommuniziert
-- Erste Interessenten/Leads über die Website
+- Erste Interessenten/Leads über die Erstberatungs-CTA
 - Klare Positionierung als Lösung für KPI-Reporting-Chaos bei KMUs
+
+## Website-Struktur (implementiert)
+
+- **Landingpage** — Hero, Video, Features, Erstberatung-CTA, So funktioniert es, Über mich
+- **Header** — Logo, Leistungen, Über mich, Kontakt (verlinkt auf Erstberatung)
+- **Footer** — Logo, Tagline, Navigation, Copyright
 
 ## Website-Struktur (geplant)
 
-- **Home** — Überblick, Wertversprechen, Call-to-Action
-- **Über mich** — Hansjörg als Experte und Ansprechpartner
-- **Leistungen/Produkt** — Was die SaaS-App kann, Kernfeatures
-- **Portfolio/Referenzen** — Bisherige Arbeit, Use Cases (wenn verfügbar)
-- **Blog** — Inhalte zu KPIs, Reporting, Digitalisierung für KMUs
-- **Kontakt** — Kontaktformular, direkte Erreichbarkeit
+- **Blog** — Inhalte zu KPIs, Reporting, Digitalisierung für KMUs (Markdown-basiert)
+- **Englische Version** — i18n über Astro
+- **Kontaktformular** — Ersetzt mailto-Link
+- **Referenzen/Use Cases** — Wenn verfügbar
 
 ## Technische Entscheidung
 
-- **Astro** als Static Site Generator — ideal weil:
+- **Astro 5.18** als Static Site Generator — ideal weil:
   - Blog-Posts als Markdown-Dateien (leicht neue Inhalte erstellen)
   - Schnelle Ladezeiten (statisches HTML)
   - Eingebaute i18n-Unterstützung für DE/EN
   - Minimaler Wartungsaufwand
-  - Einfaches Deployment (Netlify, Vercel, etc.)
+  - Einfaches Deployment (Netlify vorbereitet)

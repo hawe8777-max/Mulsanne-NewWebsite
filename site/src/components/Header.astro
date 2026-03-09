@@ -7,7 +7,7 @@
     <nav class="nav">
       <a href="#features">Leistungen</a>
       <a href="#about">Über mich</a>
-      <a href="#contact">Kontakt</a>
+      <a href="#consultation">Kontakt</a>
     </nav>
     <button class="mobile-toggle" aria-label="Navigation öffnen">
       <span></span>
@@ -28,6 +28,11 @@
     backdrop-filter: blur(20px);
     -webkit-backdrop-filter: blur(20px);
     border-bottom: 1px solid var(--color-border);
+    transition: box-shadow 0.3s ease;
+  }
+
+  .header.scrolled {
+    box-shadow: 0 4px 20px rgba(30, 42, 58, 0.08);
   }
 
   .header-inner {
@@ -92,11 +97,16 @@
 <script>
   const toggle = document.querySelector('.mobile-toggle');
   const nav = document.querySelector('.nav');
+  const header = document.querySelector('.header');
 
   toggle?.addEventListener('click', () => {
     const isOpen = nav?.classList.toggle('nav-open');
     toggle.setAttribute('aria-expanded', String(isOpen));
   });
+
+  window.addEventListener('scroll', () => {
+    header?.classList.toggle('scrolled', window.scrollY > 20);
+  }, { passive: true });
 </script>
 
 <style>

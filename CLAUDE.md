@@ -1,186 +1,110 @@
 # CLAUDE.md
 
-Diese Datei gibt Claude Code (claude.ai/code) Anweisungen für die Arbeit in diesem Repository.
+This file provides guidance to Claude Code (claude.ai/code) when working with code in this repository.
 
----
+## Project Overview
 
-## Was das hier ist
+**Klarblick** — SaaS-Produkt für automatisiertes KPI-Reporting für KMUs in Österreich. Dieses Repository enthält:
 
-Dies ist ein **Claude Workspace Template** — eine strukturierte Umgebung, die für die Arbeit mit Claude Code als leistungsstarkem Agenten-Assistenten über mehrere Sessions hinweg konzipiert ist. Der Benutzer startet wiederholt neue Claude Code Sessions und verwendet `/prime` zu Beginn jeder Session, um den wesentlichen Kontext ohne Ballast zu laden.
-
-**Diese Datei (CLAUDE.md) ist das Fundament.** Sie wird automatisch am Anfang jeder Session geladen. Halte sie aktuell — sie ist die Single Source of Truth dafür, wie Claude diesen Workspace verstehen und darin arbeiten soll.
-
----
-
-## Die Claude-User-Beziehung
-
-Claude arbeitet als **Agenten-Assistent** mit Zugriff auf die Workspace-Ordner, Kontext-Dateien, Commands und Outputs. Die Beziehung ist:
-
-- **User**: Definiert Ziele, liefert Kontext zu seiner Rolle/Funktion und steuert die Arbeit über Commands
-- **Claude**: Liest Kontext, versteht die Ziele des Users, führt Commands aus, produziert Outputs und pflegt die Workspace-Konsistenz
-
-Claude sollte sich immer über `/prime` am Session-Start orientieren, dann mit vollem Bewusstsein dafür handeln, wer der User ist, was er erreichen möchte und wie dieser Workspace das unterstützt.
-
----
+1. **Website** (`site/`) — Astro 5.18 Landingpage, statisch, Netlify-Deployment vorbereitet
+2. **Backend** — Supabase (Postgres + Edge Functions), Multi-Tenant, RLS-enforced
+3. **Context** (`context/`) — Strategie-, Produkt- und Marketing-Dokumentation
 
 ## Workspace-Struktur
 
 ```
-.
-├── CLAUDE.md              # Diese Datei — Kern-Kontext, immer geladen
-├── .claude/
-│   └── commands/          # Slash-Commands, die Claude ausführen kann
-│       ├── prime.md       # /prime — Session-Initialisierung
-│       ├── create-plan.md  # /create-plan — Implementierungspläne erstellen
-│       ├── implement.md   # /implement — Pläne umsetzen
-│       └── shutdown.md    # /shutdown — Session sauber beenden
-├── context/               # Hintergrund-Kontext über den User und das Projekt
-├── plans/                 # Implementierungspläne erstellt von /create-plan
-├── outputs/               # Arbeitsergebnisse und Deliverables
-├── reference/             # Vorlagen, Beispiele, wiederverwendbare Patterns
-├── scripts/               # Automatisierungsskripte (falls zutreffend)
-└── site/                  # Astro-Website (Landingpage)
-    ├── src/pages/         # Seiten
-    ├── src/components/    # Komponenten (Header, Footer)
-    ├── src/layouts/       # Layouts
-    ├── src/styles/        # CSS Design-System
-    └── public/            # Statische Assets
+├── site/                  # Astro-Website (Landingpage)
+│   ├── src/pages/         # Astro-Seiten (index.astro)
+│   ├── src/components/    # Header, Footer
+│   ├── src/layouts/       # BaseLayout
+│   ├── src/styles/        # global.css (Design-System)
+│   └── public/            # Statische Assets
+├── context/               # Strategie & Dokumentation
+│   ├── business-info.md   # Produktbeschreibung, Zielgruppe
+│   ├── personal-info.md   # Gründer-Info
+│   ├── strategy.md        # Strategische Prioritäten 2026
+│   ├── current-data.md    # Aktueller Projektstatus
+│   ├── product-features.md# Feature-Übersicht
+│   ├── positioning.md     # Positionierung & Differenzierung
+│   ├── ideal-customer.md  # ICP & Schmerzpunkte
+│   ├── pricing.md         # Preismodell (in Entwicklung)
+│   ├── value-proposition.md # Kernversprechen
+│   ├── content-strategy.md# Content-Säulen & Formate
+│   ├── keyword-strategy.md# SEO-Keywords
+│   ├── knowledge.md       # Branchen-Wissen & KPI-Übersicht
+│   ├── site-structure.md  # Website-Architektur
+│   └── tech-stack.md      # Technische Entscheidungen
+├── plans/                 # Implementierungspläne
+├── outputs/               # Generierte Artefakte
+├── scripts/               # Automatisierung
+├── reference/             # Referenzmaterial
+├── supabase/              # DB-Migrationen & Edge Functions
+└── netlify.toml           # Deployment-Konfiguration
 ```
-
-**Verzeichnisse:**
-
-| Verzeichnis  | Zweck                                                                                   |
-| ------------ | --------------------------------------------------------------------------------------- |
-| `context/`   | Wer der User ist, seine Rolle, aktuelle Prioritäten, Strategien. Gelesen von `/prime`. |
-| `plans/`     | Detaillierte Implementierungspläne. Erstellt mit `/create-plan`, umgesetzt mit `/implement`. |
-| `outputs/`   | Deliverables, Analysen, Reports und Arbeitsergebnisse.                                 |
-| `reference/` | Hilfreiche Dokumentation, Vorlagen und Patterns für verschiedene Workflows.            |
-| `scripts/`   | Automatisierungs- und Tooling-Skripte.                                                 |
-
----
 
 ## Commands
 
-### /prime
+### Website (Astro)
 
-**Zweck:** Neue Session mit vollem Kontext-Bewusstsein initialisieren.
+```bash
+# Dev-Server starten
+cd site && npm run dev
 
-Am Anfang jeder Session ausführen. Claude wird:
+# Dev-Server im Netzwerk
+cd site && npx astro dev --host
 
-1. CLAUDE.md und Kontext-Dateien lesen
-2. Verständnis von User, Workspace und Zielen zusammenfassen
-3. Bereitschaft zur Unterstützung bestätigen
+# Build
+cd site && npm run build
 
-### /create-plan [anforderung]
+# Preview
+cd site && npm run preview
+```
 
-**Zweck:** Detaillierten Implementierungsplan erstellen, bevor Änderungen gemacht werden.
+### Supabase (Backend)
 
-Verwenden beim Hinzufügen neuer Funktionalität, Commands, Skripte oder bei strukturellen Änderungen. Erzeugt ein gründliches Plan-Dokument in `plans/`, das Kontext, Begründung und schrittweise Aufgaben erfasst.
+```bash
+npx supabase start          # Lokaler Stack starten
+npx supabase stop           # Lokaler Stack stoppen
+npx supabase functions serve # Edge Functions lokal
+npx supabase db push        # Migrationen anwenden
+npx supabase db pull        # Remote-Schema pullen
+npx supabase migration new <name>  # Neue Migration
+npx supabase db diff        # Schema-Diff
+```
 
-Beispiel: `/create-plan Wettbewerbs-Analyse-Command hinzufügen`
+## Architecture
 
-### /implement [plan-pfad]
+### Website (Astro 5.18)
 
-**Zweck:** Einen mit /create-plan erstellten Plan umsetzen.
+- Static Site Generator, Netlify-Deployment
+- Design-System: `#1E2A3A` (dunkel), `#0097B2` (Teal Accent), Inter Font
+- Apple-inspiriertes Design mit Scroll-Animationen
+- Landingpage implementiert: Hero, Video, Features, CTA, How-it-works, About, Footer
+- Geplant: Blog (Markdown), i18n (DE/EN), Kontaktformular
 
-Liest den Plan, führt jeden Schritt der Reihe nach aus, validiert die Arbeit und aktualisiert den Plan-Status.
+### Database Schema (multi-tenant, RLS-enforced)
 
-Beispiel: `/implement plans/2026-01-28-wettbewerbs-analyse-command.md`
+Two parallel authorization models coexist:
 
-### /shutdown
+1. **Org-based** (`orgs` / `org_members`): roles are `admin`, `editor`, `viewer`. Helper functions `has_org_role()`, `is_org_member()`, `run_belongs_to_member()` drive RLS policies for KPI data.
+2. **Tenant-based** (`tenants` / `tenant_memberships` / `tenant_settings`): membership check via `tenant_memberships`. `tenant_settings.project_acl_enabled` toggles per-project ACL — when off, all tenant members see all projects; when on, `project_memberships` is checked. Helper: `has_project_access()`.
 
-**Zweck:** Session sauber beenden — Workspace scannen, aufräumen, CLAUDE.md und Context-Dateien aktualisieren, committen und pushen.
+Core KPI tables, all scoped by `tenant_id` + `project_id`:
+- `kpi_runs` — one row per (tenant, project, quarter). Unique on `(tenant_id, project_id, quarter_label)`.
+- `kpi_metrics` — raw metric rows per run. Unique on `(run_id, source, metric_key, dimensions)`.
+- `kpi_derived` — computed period-over-period values (QoQ/YoY). PK: `(run_id, source, metric_key)`.
+- `kpi_reports` — generated report markdown/JSON per run. One report per run (`run_id` is unique).
 
-Am Ende jeder Session ausführen. Claude wird:
+Views: `v_kpi_report_bundle`, `v_latest_project_report`, `v_project_kpi_scorecard`.
 
-1. Workspace auf Konsistenz und verwaiste Dateien prüfen
-2. Temporäre Dateien aufräumen
-3. CLAUDE.md und context/ aktualisieren
-4. Git commit und push (falls Git eingerichtet)
-5. Zusammenfassung der Session liefern
+All tables have RLS enabled. Write access to `kpi_runs` requires `editor` or `admin` org role.
 
----
+### Edge Functions (Deno, `supabase/functions/`)
 
-## Projekt: KPI-Reporting SaaS — Website
+- **`kpi-run-upsert`** — POST endpoint that upserts a `kpi_runs` row. Requires `tenant_id`, `project_id`, `quarter_label`, `period_start`, `period_end`. Uses service role key (bypasses RLS). JWT verification is enabled in config.
 
-### Status
+Edge functions use Deno with import maps defined in per-function `deno.json` files. The runtime is configured for Deno 2 in `supabase/config.toml`.
 
-- **Phase:** Landingpage erstellt, bereit für Inhalte und Deployment
-- **Plan:** `plans/2026-03-07-website-erstellen.md`
-- **Website-Code:** `site/` — Astro-Projekt mit Landingpage
+### Migrations
 
-### Tech-Stack
-
-- **Framework:** Astro 5.18 (Static Site Generator)
-- **Package Manager:** npm
-- **Deployment:** Netlify (vorbereitet, noch nicht verbunden)
-- **Sprachen:** Deutsch (aktuell), Englisch (später)
-
-### Entwicklung
-
-- **Dev-Server:** `cd site && npm run dev` (http://localhost:4321)
-- **Build:** `cd site && npm run build` (Output in `site/dist/`)
-- **Preview:** `cd site && npm run preview`
-
-### Design-System
-
-- **Primärfarbe:** `#1E2A3A` / `#2B3A4E` (Blau-Anthrazit)
-- **Hintergrund:** `#F5F5F3` (warmes Off-White)
-- **Akzentfarbe:** `#4ECDC4` (Teal)
-- **Typografie:** Inter (Sans-Serif)
-- **Stil:** Apple-inspirierte Klarheit — viel Weißraum, große Typografie, fokussierte Sektionen
-
-### Offene Punkte
-
-- Produktname / Firmenname noch nicht definiert
-- Logo noch nicht erstellt
-- Domain-Details noch nicht besprochen
-- Inhalte (Texte, Bilder) noch zu liefern
-- GitHub-Account angelegt, Repository noch nicht erstellt
-
----
-
-## Kritische Anweisung: Diese Datei pflegen
-
-**Wann immer Claude Änderungen am Workspace macht, MUSS Claude prüfen, ob CLAUDE.md aktualisiert werden muss.**
-
-Nach jeder Änderung — ob Commands, Skripte, Workflows oder Strukturänderungen — frage:
-
-1. Fügt diese Änderung neue Funktionalität hinzu, die Benutzer kennen müssen?
-2. Ändert sie die oben dokumentierte Workspace-Struktur?
-3. Sollte ein neuer Command aufgelistet werden?
-4. Braucht context/ neue Dateien dafür?
-
-Falls ja, aktualisiere die entsprechenden Abschnitte. Diese Datei muss immer den aktuellen Zustand des Workspace widerspiegeln, damit zukünftige Sessions genauen Kontext haben.
-
-**Beispiele für Änderungen, die CLAUDE.md-Updates erfordern:**
-
-- Neuen Slash-Command hinzufügen → im Commands-Abschnitt ergänzen
-- Neuen Output-Typ erstellen → in Workspace-Struktur dokumentieren oder Abschnitt erstellen
-- Skript hinzufügen → Zweck und Verwendung dokumentieren
-- Workflow-Patterns ändern → entsprechende Dokumentation aktualisieren
-
----
-
-## Für Benutzer, die dieses Template herunterladen
-
-Um diesen Workspace an deine eigenen Bedürfnisse anzupassen, fülle deine Kontext-Dokumente in `context/` aus und passe sie nach Bedarf an. Verwende dann `/create-plan` zum Planen und `/implement` zum Umsetzen struktureller Änderungen. So bleibt alles synchron — besonders CLAUDE.md, die immer den aktuellen Zustand des Workspace widerspiegeln muss.
-
----
-
-## Session-Workflow
-
-1. **Start**: `/prime` ausführen, um Kontext zu laden
-2. **Arbeiten**: Commands verwenden oder Claude direkt mit Aufgaben beauftragen
-3. **Änderungen planen**: `/create-plan` vor größeren Ergänzungen verwenden
-4. **Umsetzen**: `/implement` zum Ausführen von Plänen verwenden
-5. **Pflegen**: Claude aktualisiert CLAUDE.md und context/ während sich der Workspace weiterentwickelt
-
----
-
-## Notizen
-
-- Kontext minimal aber ausreichend halten — kein Bloat
-- Pläne in `plans/` mit datierten Dateinamen für die Historie
-- Outputs nach Typ/Zweck in `outputs/` organisiert
-- Referenzmaterialien in `reference/` zur Wiederverwendung
+Located in `supabase/migrations/`, ordered by timestamp. The initial migration (`20260225201222_remote_schema.sql`) contains the full schema. Schema was pulled from a remote Supabase project.
